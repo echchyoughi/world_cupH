@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup Analytics Hub - Historical Stats Explorer & 2026 Hub</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="trophy" style="width: 28px; height: 28px;"></i>
+                </div>
+                <h1 class="brand-title">WC ANALYTICS</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <li class="nav-item active" data-tab="dashboard-tab">
+                    <button>
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </button>
+                </li>
+                <li class="nav-item" data-tab="explorer-tab">
+                    <button>
+                        <i data-lucide="search"></i>
+                        <span>Champions Explorer</span>
+                    </button>
+                </li>
+                <li class="nav-item" data-tab="trends-tab">
+                    <button>
+                        <i data-lucide="trending-up"></i>
+                        <span>Trend Analytics</span>
+                    </button>
+                </li>
+                <li class="nav-item" data-tab="compare-tab">
+                    <button>
+                        <i data-lucide="git-compare"></i>
+                        <span>Compare Champions</span>
+                    </button>
+                </li>
+                <li class="nav-item" data-tab="hub2026-tab">
+                    <button>
+                        <i data-lucide="globe"></i>
+                        <span>World Cup 2026</span>
+                    </button>
+                </li>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="footer-info">
+                    <i data-lucide="info" style="width: 16px; height: 16px;"></i>
+                    <span>WC 2026 Kick-off: June 11</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <img src="assets/images/hero.png" alt="World Cup 2026 Stadium Abstract" class="hero-img">
+                <div class="hero-overlay">
+                    <div class="hero-badge">
+                        <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                        <span>Road to 2026 World Cup</span>
+                    </div>
+                    <h2 class="hero-title">World Cup Stats Explorer</h2>
+                    <p class="hero-subtitle">Explore historical champion campaign statistics, evaluate chronological tactical trends, and preview the upcoming 2026 tournament structure.</p>
+                    
+                    <!-- Live Countdown -->
+                    <div class="countdown-container">
+                        <div class="countdown-label">Kick-off Countdown</div>
+                        <div class="countdown-timer">
+                            <div class="time-box">
+                                <span class="time-num" id="days-val">00</span>
+                                <span class="time-unit">Days</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-box">
+                                <span class="time-num" id="hours-val">00</span>
+                                <span class="time-unit">Hrs</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-box">
+                                <span class="time-num" id="mins-val">00</span>
+                                <span class="time-unit">Mins</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="time-box">
+                                <span class="time-num" id="secs-val">00</span>
+                                <span class="time-unit">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Dashboard -->
+            <section id="dashboard-tab" class="tab-content active">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Historical Records Overview</h2>
+                        <p class="section-desc">Quick summaries of peak tactical performances across the history of the FIFA World Cup.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-icon"><i data-lucide="award"></i></div>
+                        <div class="card-title">Most Successful Nation</div>
+                        <div class="card-value" id="stat-success-team">-</div>
+                        <div class="card-trend neutral" id="stat-success-sub">-</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--primary); background: rgba(0, 230, 118, 0.05);"><i data-lucide="zap"></i></div>
+                        <div class="card-title">Most Goals in a Campaign</div>
+                        <div class="card-value" id="stat-goals-campaign">-</div>
+                        <div class="card-trend up" id="stat-goals-sub">-</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--accent-red); background: rgba(255, 61, 0, 0.05);"><i data-lucide="shield"></i></div>
+                        <div class="card-title">Stingiest Defense (6+ matches)</div>
+                        <div class="card-value" id="stat-defense-campaign">-</div>
+                        <div class="card-trend down" id="stat-defense-sub">-</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon" style="color: var(--secondary); background: rgba(255, 215, 0, 0.05);"><i data-lucide="activity"></i></div>
+                        <div class="card-title">Clean Sheets Record</div>
+                        <div class="card-value" id="stat-clean-sheets">-</div>
+                        <div class="card-trend up" id="stat-clean-sub">-</div>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin-top: 2rem; box-shadow: var(--shadow);">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--secondary)">
+                        Tactical Evolution Summary
+                    </h3>
+                    <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem;">
+                        The tactical landscape of FIFA World Cup champions has evolved dramatically. The early tournaments (1930s-1950s) were characterized by high-scoring campaigns, culminating in West Germany's 25-goal triumph in 1954. During this era, attacking shapes like the 2-3-5 and fluid WM formations took center stage.
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem;">
+                        By the 1960s and 1970s, organization and structured defense emerged, exemplified by England's 'Wingless Wonders' in 1966 and the rise of Franz Beckenbauer's sweeping role. In the modern era (2000s onwards), the introduction of advanced statistics revealed a divide: possession-oriented dominance (Spain's tiki-taka in 2010 averaging 67% possession) versus pragmatic, explosive counter-attacking structures (France in 2018 winning with just 49% average possession).
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem;">
+                        Explore the tabs in the sidebar to dive deep into champion profiles, cross-tournament trend lines, side-by-side team comparisons, and the layout of the imminent 48-team 2026 World Cup.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TAB: Champions Explorer -->
+            <section id="explorer-tab" class="tab-content">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Champions Explorer</h2>
+                        <p class="section-desc">Search and filter through every single World Cup winner from 1930 to 2022 to examine their stats.</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="controls-bar">
+                    <div class="search-wrapper">
+                        <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+                        <input type="text" id="explorer-search" class="search-input" placeholder="Search by champion country or tournament year...">
+                    </div>
+                    <select id="explorer-sort" class="select-input">
+                        <option value="year-desc">Sort by: Year (Newest)</option>
+                        <option value="year-asc">Sort by: Year (Oldest)</option>
+                        <option value="goals-scored">Sort by: Goals Scored (Desc)</option>
+                        <option value="clean-sheets">Sort by: Clean Sheets (Desc)</option>
+                        <option value="conceded-asc">Sort by: Goals Conceded (Asc)</option>
+                    </select>
+                </div>
+
+                <!-- Champions Cards Grid -->
+                <div class="champions-grid" id="explorer-champions-grid">
+                    <!-- Cards injected via JavaScript -->
+                </div>
+            </section>
+
+            <!-- TAB: Trend Analytics -->
+            <section id="trends-tab" class="tab-content">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Tournament Trend Lines</h2>
+                        <p class="section-desc">Visualize goals scored, defensive records, and the rise of possession metrics across tournaments.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <!-- Chart 1: Attack & Defense -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 style="font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);">Goals Scored (GF) vs Conceded (GA)</h3>
+                                <i data-lucide="swords" style="color: var(--primary)"></i>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="trendsGoalsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Clean Sheets -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 style="font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);">Clean Sheets Trend</h3>
+                                <i data-lucide="shield" style="color: var(--secondary)"></i>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="trendsCSChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 3: Possession Trend -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 style="font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);">Average Possession (%) - Modern Era</h3>
+                                <i data-lucide="gauge" style="color: var(--primary)"></i>
+                            </div>
+                            <div style="margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-secondary); background: var(--bg-surface-elevated); padding: 0.75rem; border-radius: 8px;">
+                                <i data-lucide="info" style="width: 14px; height: 14px; vertical-align: middle; color: var(--secondary); margin-right: 0.25rem;"></i>
+                                Note: Standardized ball possession tracking commenced in the 2000s; historical pre-2002 campaigns are omitted due to data tracking limitations.
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="trendsPossChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Insights -->
+                    <div class="info-sidebar">
+                        <div class="card" style="border-color: rgba(255, 215, 0, 0.2)">
+                            <h3 class="card-title" style="color: var(--secondary); display: flex; align-items: center; gap: 0.5rem;">
+                                <i data-lucide="lightbulb" style="width: 18px; height: 18px;"></i>
+                                Attack Insights
+                            </h3>
+                            <ul id="trend-insight-goals" style="list-style-position: inside; color: var(--text-secondary); font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.5;">
+                                <!-- Injected via JavaScript -->
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title" style="color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                                <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i>
+                                Defense Insights
+                            </h3>
+                            <ul id="trend-insight-defense" style="list-style-position: inside; color: var(--text-secondary); font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.5;">
+                                <!-- Injected via JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Compare Champions -->
+            <section id="compare-tab" class="tab-content">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Champion Side-by-Side Comparison</h2>
+                        <p class="section-desc">Select any two champions to overlay their tournament stats and tactical approaches.</p>
+                    </div>
+                </div>
+
+                <!-- Comparison Selector Widgets -->
+                <div class="compare-selector-widget">
+                    <h3 class="compare-title">Matchup Setup</h3>
+                    <div class="compare-row">
+                        <div class="selector-box">
+                            <label for="compare-team-1">Champion A</label>
+                            <select id="compare-team-1" class="select-input" style="width: 100%;">
+                                <!-- Options injected via JS -->
+                            </select>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="selector-box">
+                            <label for="compare-team-2">Champion B</label>
+                            <select id="compare-team-2" class="select-input" style="width: 100%;">
+                                <!-- Options injected via JS -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Panels -->
+                <div class="comparison-layout">
+                    <!-- Team 1 Panel -->
+                    <div class="comparison-team-card team-1">
+                        <div class="comp-team-flag" id="comp-flag-1">🇦🇷</div>
+                        <div class="comp-team-year" id="comp-year-1">2022</div>
+                        <div class="comp-team-name" id="comp-name-1">Argentina</div>
+                        
+                        <div class="comp-stats-list">
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Goals Scored (GF)</span>
+                                <span class="comp-stat-value" id="comp-gf-1" style="color: var(--primary)">15</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Goals Conceded (GA)</span>
+                                <span class="comp-stat-value" id="comp-ga-1" style="color: var(--accent-red)">8</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Clean Sheets</span>
+                                <span class="comp-stat-value" id="comp-cs-1" style="color: var(--secondary)">3</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Average Possession</span>
+                                <span class="comp-stat-value" id="comp-poss-1">57.4%</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Record (W-D-L)</span>
+                                <span class="comp-stat-value" id="comp-wins-1">4W-2D-1L</span>
+                            </div>
+                        </div>
+
+                        <div class="comp-tactical-profile" id="comp-tactical-1">
+                            Tactical profile description loaded here.
+                        </div>
+                    </div>
+
+                    <!-- Comparison Radar Chart -->
+                    <div class="chart-card comparison-charts-card" style="display: flex; flex-direction: column;">
+                        <h4 style="font-family: var(--font-heading); font-weight: 700; text-align: center; margin-bottom: 1rem; color: var(--text-primary)">
+                            Strength Comparison Index
+                        </h4>
+                        <div style="flex-grow: 1; min-height: 300px; position: relative;">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 1rem; line-height: 1.4;">
+                            *Metrics are normalized relative to all-time tournament records (e.g. max goals 25, min conceded 0, max wins 7). Higher indices represent stronger relative performance.
+                        </p>
+                    </div>
+
+                    <!-- Team 2 Panel -->
+                    <div class="comparison-team-card team-2">
+                        <div class="comp-team-flag" id="comp-flag-2">🇪🇸</div>
+                        <div class="comp-team-year" id="comp-year-2">2010</div>
+                        <div class="comp-team-name" id="comp-name-2">Spain</div>
+
+                        <div class="comp-stats-list">
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Goals Scored (GF)</span>
+                                <span class="comp-stat-value" id="comp-gf-2" style="color: var(--primary)">8</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Goals Conceded (GA)</span>
+                                <span class="comp-stat-value" id="comp-ga-2" style="color: var(--accent-red)">2</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Clean Sheets</span>
+                                <span class="comp-stat-value" id="comp-cs-2" style="color: var(--secondary)">5</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Average Possession</span>
+                                <span class="comp-stat-value" id="comp-poss-2">67%</span>
+                            </div>
+                            <div class="comp-stat-row">
+                                <span class="comp-stat-label">Record (W-D-L)</span>
+                                <span class="comp-stat-value" id="comp-wins-2">6W-0D-1L</span>
+                            </div>
+                        </div>
+
+                        <div class="comp-tactical-profile" id="comp-tactical-2">
+                            Tactical profile description loaded here.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: World Cup 2026 Hub -->
+            <section id="hub2026-tab" class="tab-content">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">FIFA World Cup 2026 Hub</h2>
+                        <p class="section-desc">Host Cities: United States, Canada, Mexico | Tournament Schedule & Venues.</p>
+                    </div>
+                </div>
+
+                <div class="tab-hero-sub">
+                    The 2026 World Cup is making history! For the first time, <strong>48 teams</strong> are competing in a 104-match tournament across 16 world-class venues in North America. The action kicks off <strong>tomorrow</strong>. Explore groups, host cities, and opening matches below.
+                </div>
+
+                <!-- Fixtures & Venues Layout -->
+                <div class="fixtures-layout">
+                    <!-- Opening Fixtures -->
+                    <div class="fixtures-card">
+                        <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--secondary); display: flex; align-items: center; gap: 0.5rem;">
+                            <i data-lucide="calendar-days"></i>
+                            Opening Fixtures (Tomorrow!)
+                        </h3>
+                        <div id="fixtures-list">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Venues Table -->
+                    <div class="chart-card" style="padding: 1.5rem;">
+                        <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; margin-bottom: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                            <i data-lucide="map-pin"></i>
+                            Featured Venues
+                        </h3>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border); color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;">
+                                        <th style="padding: 0.5rem;">City</th>
+                                        <th style="padding: 0.5rem;">Stadium</th>
+                                        <th style="padding: 0.5rem; text-align: right;">Capacity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="venues-list">
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Groups Sections -->
+                <h3 style="font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; color: var(--text-primary);">
+                    Tournament Groups (A to L)
+                </h3>
+                <div class="groups-grid" id="groups-grid">
+                    <!-- Groups injected via JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal for Champion Detail -->
+    <div class="modal-overlay" id="champion-modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <span id="modal-flag" style="font-size: 2.2rem;">🇦🇷</span>
+                    <h3 class="modal-title" id="modal-winner">Argentina</h3>
+                    <span class="modal-year" id="modal-year">2022</span>
+                </div>
+                <p class="modal-subtitle">
+                    Runner-up: <strong id="modal-runner-up" style="color: var(--text-primary);">France</strong> | Final Score: <strong id="modal-score" style="color: var(--secondary);">3-3 (4-2 pen)</strong>
+                </p>
+            </div>
+
+            <!-- Stats Boxes Grid -->
+            <div class="modal-stats-grid">
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-matches">7</div>
+                    <div class="modal-stat-label">Matches</div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-wins" style="color: var(--secondary)">5</div>
+                    <div class="modal-stat-label">Wins</div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-possession">57.4%</div>
+                    <div class="modal-stat-label">Possession</div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-goals">15</div>
+                    <div class="modal-stat-label">GF (Scored)</div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-conceded" style="color: var(--accent-red)">8</div>
+                    <div class="modal-stat-label">GA (Conceded)</div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="modal-stat-val" id="modal-val-cleansheets" style="color: var(--text-primary)">3</div>
+                    <div class="modal-stat-label">Clean Sheets</div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="modal-desc-title">Tactical Campaign Profile</div>
+            <p class="modal-desc-body" id="modal-tactical-profile">
+                Tactical details loaded here.
+            </p>
+
+            <!-- Matches List -->
+            <div class="modal-matches-title">Campaign Match Results</div>
+            <div class="modal-matches-list" id="modal-matches-list">
+                <!-- Matches list loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons after scripts compile
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
